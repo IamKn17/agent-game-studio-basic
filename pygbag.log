@@ -1,0 +1,88 @@
+ *pygbag 0.9.3*
+
+Serving python files from [/Users/ravi/Downloads/AI-ML/agent-game-studio/accepted_games/game-20261224-062910-877336/build/web]
+
+with no security/performance in mind, i'm just a test tool : don't rely on me
+
+
+SUMMARY
+________________________
+
+# the app folder
+app_folder=/Users/ravi/Downloads/AI-ML/agent-game-studio/accepted_games/game-20261224-062910-877336
+
+# artefacts directory
+build_dir=/Users/ravi/Downloads/AI-ML/agent-game-studio/accepted_games/game-20261224-062910-877336/build/web
+
+# cache directory
+cache=/Users/ravi/Downloads/AI-ML/agent-game-studio/accepted_games/game-20261224-062910-877336/build/web-cache
+
+# the window title and icon name
+app_name=game-20261224-062910-877336
+
+# package name, better make it unique
+package=web.pygame.game-20261224-062910-877336-1798093869
+
+# icons:  96x96 for desktop, 16x16 for web
+icon=favicon.png
+
+# js/wasm provider
+cdn=https://pygame-web.github.io/cdn/0.9.3/
+
+now packing application ....
+
+
+WARNING: No pygbag.ini found! See: https://pygame-web.github.io/wiki/pygbag-configuration
+Ignored dirs: []
+Ignored files: []
+Now in /
+     /metadata.json
+     /main.py
+	/Users/ravi/Downloads/AI-ML/agent-game-studio/accepted_games/game-20261224-062910-877336 : metadata.json
+	/Users/ravi/Downloads/AI-ML/agent-game-studio/accepted_games/game-20261224-062910-877336 : main.py
+	/Users/ravi/Downloads/AI-ML/agent-game-studio/accepted_games/game-20261224-062910-877336 : metadata.json
+	/Users/ravi/Downloads/AI-ML/agent-game-studio/accepted_games/game-20261224-062910-877336 : main.py
+packing 2 files complete
+
+    building from local cached template https://pygame-web.github.io/cdn/0.9.3/default.tmpl
+    cached at /Users/ravi/Downloads/AI-ML/agent-game-studio/accepted_games/game-20261224-062910-877336/build/web-cache/27613e24ba16d44f2a5c88150c6d64e5.tmpl
+    result files will be in /Users/ravi/Downloads/AI-ML/agent-game-studio/accepted_games/game-20261224-062910-877336/build/web
+
+
+    using icon from local cached file https://pygame-web.github.io/cdn/0.9.3/favicon.png
+    cached at /Users/ravi/Downloads/AI-ML/agent-game-studio/accepted_games/game-20261224-062910-877336/build/web-cache/29a2a48092f8c1a6595a20019f830691.png
+WARNING: wasm mimetype unsupported on that system, trying to correct
+Not using SSL
+Serving HTTP on 127.0.0.1 port 8000 (http://localhost:8000/) ...
+
+
+self.path='/' path='/Users/ravi/Downloads/AI-ML/agent-game-studio/accepted_games/game-20261224-062910-877336/build/web/'
+
+127.0.0.1 - - [24/Dec/2026 12:01:09] "GET / HTTP/1.1" 200 -
+REPLACING /Users/ravi/Downloads/AI-ML/agent-game-studio/accepted_games/game-20261224-062910-877336/build/web/index.html https://pygame-web.github.io http://localhost:8000/
+
+
+self.path='/cdn/0.9.3//browserfs.min.js' path='/Users/ravi/Downloads/AI-ML/agent-game-studio/accepted_games/game-20261224-062910-877336/build/web/cdn/0.9.3/browserfs.min.js'
+
+CACHING: https://pygame-web.github.io/cdn/0.9.3//browserfs.min.js -> /Users/ravi/Downloads/AI-ML/agent-game-studio/accepted_games/game-20261224-062910-877336/build/web-cache/36fb7f27c808bd4880632a1d15a4be0c.data
+
+
+self.path='/cdn/0.9.3/pythons.js' path='/Users/ravi/Downloads/AI-ML/agent-game-studio/accepted_games/game-20261224-062910-877336/build/web/cdn/0.9.3/pythons.js'
+
+CACHED: https://pygame-web.github.io/cdn/0.9.3/pythons.js from /Users/ravi/Downloads/AI-ML/agent-game-studio/accepted_games/game-20261224-062910-877336/build/web-cache/3c5e12c6da298c3c869c6d46957e34fe.data
+127.0.0.1 - - [24/Dec/2026 12:01:09] "GET //cdn/0.9.3/pythons.js HTTP/1.1" 200 -
+ERROR 404: https://pygame-web.github.io/cdn/0.9.3//browserfs.min.js
+127.0.0.1 - - [24/Dec/2026 12:01:09] code 404, message File not found
+127.0.0.1 - - [24/Dec/2026 12:01:09] "GET //cdn/0.9.3//browserfs.min.js HTTP/1.1" 404 -
+127.0.0.1 - - [24/Dec/2026 12:01:09] "GET //cdn/0.9.3/empty.html HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:01:09] "GET //cdn/vtx.js HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:01:09] "GET //cdn/vt/xterm.css HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:01:09] "GET //cdn/vt/xterm.js HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:01:10] "GET //cdn/vt/xterm-addon-image.js HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:01:10] "GET //cdn/0.9.3/cpython312/main.js HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:01:10] "GET //cdn/0.9.3/empty.ogg HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:01:10] "GET //cdn/0.9.3/cpython312/main.data HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:01:10] "GET //cdn/0.9.3/cpython312/main.wasm HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:01:11] "GET //cdn/0.9.3/cpythonrc.py HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:01:15] "GET /game-20261224-062910-877336.tar.gz HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:01:15] "GET /cdn/cp312/pygame_ce-2.5.7-cp312-cp312-wasm32_bi_emscripten.whl HTTP/1.1" 200 -

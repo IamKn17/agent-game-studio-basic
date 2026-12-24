@@ -1,0 +1,51 @@
+{
+  "version_id": "game-20261224-042719-930984",
+  "created_at": "2026-12-24T04:27:19.964397+00:00",
+  "request": "an endless runner",
+  "preferences": "one-button controls, rising speed, visible score",
+  "revision_of": null,
+  "spec": {
+    "title": "Ascent Runner",
+    "objective": "Survive as long as possible while continuously running and dodging obstacles as the game speed steadily increases.",
+    "rules": [
+      "The player character automatically runs forward.",
+      "Obstacles randomly spawn in the path of the player.",
+      "The game speed rises progressively over time.",
+      "Colliding with any obstacle ends the game immediately."
+    ],
+    "controls": [
+      "Press Spacebar or click the left mouse button to jump."
+    ],
+    "ui_elements": [
+      "Current score counter displayed in the top right corner",
+      "High score display",
+      "Player character sprite",
+      "Obstacle sprites"
+    ],
+    "win_condition": "There is no win condition as the runner is endless.",
+    "draw_condition": "There are no draws in this single-player endless game.",
+    "restart_behavior": "Press the Spacebar or click the restart button on the game over screen to try again immediately."
+  },
+  "review_history": [
+    {
+      "attempt": 1,
+      "code": "import pygame\nimport random\nimport asyncio\n\n# Initialize Pygame\npygame.init()\n\n# Constants\nWIDTH = 800\nHEIGHT = 600\nFPS = 60\n\n# Colors\nSKY_TOP = (15, 20, 45)\nSKY_BOTTOM = (45, 60, 90)\nGROUND_COLOR = (30, 30, 40)\nGROUND_LINE = (0, 255, 200)\nPLAYER_COLOR = (0, 255, 180)\nOBSTACLE_COLOR = (255, 60, 90)\nTEXT_COLOR = (255, 255, 255)\nUI_BG = (20, 25, 35, 200)\n\nclass Player:\n    def __init__(self):\n        self.width = 40\n        self.height = 50\n        self.x = 100\n        self.y = HEIGHT - 100 - self.height\n        self.vy = 0\n        self.jump_force = -13\n        self.gravity = 0.6\n        self.is_grounded = True\n\n    def jump(self):\n        if self.is_grounded:\n            self.vy = self.jump_force\n            self.is_grounded = False\n\n    def update(self):\n        self.vy += self.gravity\n        self.y += self.vy\n\n        ground_level = HEIGHT - 100 - self.height\n        if self.y >= ground_level:\n            self.y = ground_level\n            self.vy = 0\n            self.is_grounded = True\n\n    def draw(self, surface):\n        # Draw player body with a slight lean or glow\n        pygame.draw.rect(surface, PLAYER_COLOR, (int(self.x), int(self.y), self.width, self.height), border_radius=6)\n        # Inner detail for visual appeal\n        pygame.draw.rect(surface, (255, 255, 255), (int(self.x + 8), int(self.y + 8), 10, 15), border_radius=3)\n\n    def get_rect(self):\n        return pygame.Rect(self.x, self.y, self.width, self.height)\n\nclass Obstacle:\n    def __init__(self, x, speed):\n        self.width = random.randint(25, 45)\n        self.height = random.randint(35, 75)\n        self.x = x\n        self.y = HEIGHT - 100 - self.height\n        self.speed = speed\n\n    def update(self):\n        self.x -= self.speed\n\n    def draw(self, surface):\n        pygame.draw.rect(surface, OBSTACLE_COLOR, (int(self.x), int(self.y), self.width, self.height), border_radius=4)\n        # Warning top line\n        pygame.draw.line(surface, (255, 255, 255), (self.x, self.y), (self.x + self.width, self.y), 3)\n\n    def get_rect(self):\n        return pygame.Rect(self.x, self.y, self.width, self.height)\n\nasync def main():\n    screen = pygame.display.set_mode((WIDTH, HEIGHT))\n    pygame.display.set_caption(\"Ascent Runner\")\n    clock = pygame.time.Clock()\n\n    font_large = pygame.font.SysFont(None, 48)\n    font_med = pygame.font.SysFont(None, 32)\n    font_small = pygame.font.SysFont(None, 24)\n\n    # Game States: 'START', 'PLAYING', 'GAME_OVER'\n    game_state = 'START'\n\n    score = 0.0\n    high_score = 0\n    base_speed = 6.0\n    speed = base_speed\n    spawn_timer = 0\n    spawn_interval = 90  # frames\n\n    player = Player()\n    obstacles = []\n\n    running = True\n    while running:\n        # Event Handling\n        for event in pygame.event.get():\n            if event.type == pygame.QUIT:\n                running = False\n\n            elif event.type == pygame.KEYDOWN:\n                if event.key == pygame.K_SPACE:\n                    if game_state == 'PLAYING':\n                        player.jump()\n                    elif game_state == 'START':\n                        game_state = 'PLAYING'\n                        score = 0.0\n                        speed = base_speed\n                        obstacles.clear()\n                        player = Player()\n                    elif game_state == 'GAME_OVER':\n                        game_state = 'PLAYING'\n                        score = 0.0\n                        speed = base_speed\n                        obstacles.clear()\n                        player = Player()\n\n            elif event.type == pygame.MOUSEBUTTONDOWN:\n                if event.button == 1: # Left click\n                    if game_state == 'PLAYING':\n                        player.jump()\n                    elif game_state == 'START':\n                        game_state = 'PLAYING'\n                        score = 0.0\n                        speed = base_speed\n                        obstacles.clear()\n                        player = Player()\n                    elif game_state == 'GAME_OVER':\n                        game_state = 'PLAYING'\n                        score = 0.0\n                        speed = base_speed\n                        obstacles.clear()\n                        player = Player()\n\n        # Update Game Logic\n        if game_state == 'PLAYING':\n            # Increase speed progressively over time\n            speed = base_speed + (score / 150.0)\n            score += 0.1\n\n            player.update()\n\n            # Spawn obstacles\n            spawn_timer += 1\n            # Interval gets slightly shorter as speed increases, clamped for playability\n            current_interval = max(45, int(spawn_interval - (speed * 2)))\n            if spawn_timer >= current_interval:\n                spawn_timer = 0\n                obstacles.append(Obstacle(WIDTH + 50, speed))\n\n            # Update obstacles\n            for obs in obstacles[:]:\n                obs.speed = speed\n                obs.update()\n                if obs.x + obs.width < 0:\n                    obstacles.remove(obs)\n\n            # Collision Detection\n            player_rect = player.get_rect()\n            for obs in obstacles:\n                if player_rect.colliderect(obs.get_rect()):\n                    game_state = 'GAME_OVER'\n                    if int(score) > high_score:\n                        high_score = int(score)\n\n        # Drawing\n        # 1. Background gradient (vertical lines)\n        for y in range(0, HEIGHT - 100, 2):\n            inter = y / (HEIGHT - 100)\n            r = int(SKY_TOP[0] * (1 - inter) + SKY_BOTTOM[0] * inter)\n            g = int(SKY_TOP[1] * (1 - inter) + SKY_BOTTOM[1] * inter)\n            b = int(SKY_TOP[2] * (1 - inter) + SKY_BOTTOM[2] * inter)\n            pygame.draw.line(screen, (r, g, b), (0, y), (WIDTH, y), 2)\n\n        # 2. Ground\n        pygame.draw.rect(screen, GROUND_COLOR, (0, HEIGHT - 100, WIDTH, 100))\n        pygame.draw.line(screen, GROUND_LINE, (0, HEIGHT - 100), (WIDTH, HEIGHT - 100), 4)\n\n        # 3. Entities\n        player.draw(screen)\n        for obs in obstacles:\n            obs.draw(screen)\n\n        # 4. UI Elements\n        score_surface = font_med.render(f\"SCORE: {int(score)}\", True, TEXT_COLOR)\n        high_score_surface = font_small.render(f\"HIGH SCORE: {high_score}\", True, (180, 180, 200))\n        \n        screen.blit(score_surface, (WIDTH - 180, 20))\n        screen.blit(high_score_surface, (WIDTH - 180, 50))\n\n        # State Overlays\n        if game_state == 'START':\n            # Semi-transparent overlay\n            overlay = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)\n            overlay.fill((10, 15, 25, 200))\n            screen.blit(overlay, (0, 0))\n\n            title_surf = font_large.render(\"ASCENT RUNNER\", True, GROUND_LINE)\n            inst_surf = font_med.render(\"Press SPACEBAR or Click to Jump & Start\", True, TEXT_COLOR)\n            rule_surf = font_small.render(\"Avoid obstacles as speed increases endlessly!\", True, (200, 200, 200))\n\n            screen.blit(title_surf, (WIDTH // 2 - title_surf.get_width() // 2, HEIGHT // 2 - 60))\n            screen.blit(inst_surf, (WIDTH // 2 - inst_surf.get_width() // 2, HEIGHT // 2))\n            screen.blit(rule_surf, (WIDTH // 2 - rule_surf.get_width() // 2, HEIGHT // 2 + 40))\n\n        elif game_state == 'GAME_OVER':\n            overlay = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)\n            overlay.fill((20, 10, 15, 200))\n            screen.blit(overlay, (0, 0))\n\n            go_surf = font_large.render(\"GAME OVER\", True, OBSTACLE_COLOR)\n            final_score_surf = font_med.render(f\"Final Score: {int(score)}\", True, TEXT_COLOR)\n            restart_surf = font_small.render(\"Press Spacebar or Click to Try Again\", True, (200, 200, 200))\n\n            screen.blit(go_surf, (WIDTH // 2 - go_surf.get_width() // 2, HEIGHT // 2 - 60))\n            screen.blit(final_score_surf, (WIDTH // 2 - final_score_surf.get_width() // 2, HEIGHT // 2 - 10))\n            screen.blit(restart_surf, (WIDTH // 2 - restart_surf.get_width() // 2, HEIGHT // 2 + 40))\n\n        pygame.display.flip()\n        clock.tick(FPS)\n        await asyncio.sleep(0)\n\n    pygame.quit()\n\nasyncio.run(main())",
+      "accepted": true,
+      "feedback": []
+    }
+  ],
+  "checks": {
+    "Loads": true,
+    "Accepts input": true,
+    "Tracks score": true,
+    "Reaches game over": true,
+    "Restarts": true
+  },
+  "quality_scores": {
+    "Playability": 5,
+    "Visual clarity": 4,
+    "Controls": 5,
+    "Performance": 5,
+    "Completeness": 5
+  }
+}
